@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mindanao - T'aravel</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+/* municipality */
+.municipality-section{padding:40px}
+.municipality-item{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  margin:25px 0;
+  cursor:pointer;
+}
+.municipality-item img{
+  width:230px;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+/* destination */
+.destination-section{padding:40px;display:none}
+.destination-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+.card div{padding:15px}
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+<nav class="nav">
+  <div class="logo" onclick="goHome()">
+    <a href="index.html"></a>
+    <img src="TravelHub.png">
+    <span>T'aravel</span>
+  </div>
+
+  <ul>
+    <li onclick="goHome()">Home</li>
+    <li onclick="scrollToStates()">Destinations</li>
+    <li onclick="scrollToOffers()">Offers</li>
+    <li onclick="scrollToAbout()">About</li>
+  </ul>
+</nav>
+
+<!-- Floating Apps (Keep Yours) -->
+<div class="features">
+  <div class="feature-box" onclick="openApp('booking')">
+    <img src="https://img.icons8.com/color/96/booking.png"><span>Booking</span>
+  </div>
+  <div class="feature-box" onclick="openApp('maps')">
+    <img src="https://img.icons8.com/color/96/google-maps.png"><span>Maps</span>
+  </div>
+  <div class="feature-box" onclick="openApp('translate')">
+    <img src="https://img.icons8.com/color/96/google-translate.png"><span>Translate</span>
+  </div>
+  <div class="feature-box" onclick="openApp('grab')">
+    <img src="https://img.icons8.com/color/96/car.png"><span>Grab</span>
+  </div>
+  <div class="feature-box" onclick="openApp('klook')">
+    <img src="https://img.icons8.com/color/96/ticket.png"><span>Klook</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="state-hero" style="background-image:url('https://static.tripzilla.ph/media/92583/conversions/camiguin-tourist-spots-w1024.webp');">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Visayas</h1>
+    <p>Tropical islands, white beaches, and vibrant culture.</p>
+  </div>
+</section>
+
+<!-- MUNICIPALITIES -->
+<section class="municipality-section">
+<h2>Municipalities</h2>
+
+<div class="municipality-item" onclick="showDest('davao')">
+<img src="Matutinao River, Cebu Philippines.jpg">
+<div>
+<h3>Davao del Sur (Davao City)</h3>
+<p>Historic sites and island adventures.</p>
+</div>
+</div>
+
+<div class="municipality-item" onclick="showDest('surigao_n')">
+<img src="Boracay, távol a trópusi tömegektől _ Világjáró.jpg">
+<div>
+<h3>Surigao del Norte (General Luna)</h3>
+<p>Home of Boracay Island.</p>
+</div>
+</div>
+
+<div class="municipality-item" onclick="showDest('surigao_s')">
+<img src="Bohol Chocolate hills, The Philippines.jpg">
+<div>
+<h3>Surigao del (Sur Hinatuan)</h3>
+<p>Famous for Chocolate Hills.</p>
+</div>
+</div>
+
+<div class="municipality-item" onclick="showDest('bukidnon')">
+<img src="Dumaluan beach - Panglao.jpg">
+<div>
+<h3>Bukidnon (Malaybalay City)</h3>
+<p>White sand beaches and diving.</p>
+</div>
+</div>
+
+<div class="municipality-item" onclick="showDest('lanao')">
+<img src="Dumaluan beach - Panglao.jpg">
+<div>
+<h3>Lanao del Norte (Iligan City)</h3>
+<p>known for Kawasan Falls and adventure tourism.</p>
+</div>
+</div>
+
+</section>
+
+<section id="destinations" class="destination-section">
+<h2 id="title"></h2>
+<div id="destGrid" class="destination-grid"></div>
+</section>
+
+<script>
+
+const data={
+
+davao:[
+{img:'sMt_ Apo.jpg',name:'Mount Apo',desc:'The highest peak in the Philippines and a hikers dream.'},
+{img:'faf899ee-395c-4a3e-9b89-b5a16b7997a0.jpg',name:'Philippine Eagle Center',desc:'A conservation sanctuary for the worlds largest eagle.'},
+{img:'Eden Nature Park.jpg',name:'Eden Nature Park',desc:'A lush, man-made mountain resort for relaxation Siargao Getaways'}
+],
+
+surigao_n:[
+{img:'Sugba Lagoon in Siargao _ Sugba Lagoon _ Sugba Blue Lagoon _ Siargao Island _ Siargao Things to Do.jpg',name:'Siargao Island',desc:'The ultimate surfing capital of the Philippines.'},
+{img:'Cloud 9, Siargao - best known surfing waves, Philippines.jpg',name:'Cloud 9',desc:'Famous boardwalk and world-class surfing break.'},
+{img:'A bird_s-eye view of Guyam Island captured from above_ 🏝️⛵ 📸Eibner Saliba #GuyamIsland #SurigaodelNorte #philippines #philippinesbestshotsandplace.jpg',name:'Guyam Island',desc:'A tiny, picturesque islet with a handful of palm trees.'}
+],
+
+surigao_s:[
+{img:'Enchanted River - Surigao del Sur, Philippines.jpg',name:'Hinatuan Enchanted River',desc:'Iconic cone-shaped hills.'},
+{img:'Enchanted Cave.jpg',name:'Enchanted Cave',desc:'A limestone cave with an underground natural pool.'},
+{img:'https://www.rappler.com/tachyon/2024/03/SagbayanPeakBohol_johnsitchon_March152024.jpg',name:'River Park',desc:'The surrounding area developed for picnics and viewing.'}
+],
+
+bukidnon:[
+{img:'Mt_ Kitanglad Range.jpg',name:'Mt. Kitanglad Range',desc:'A massive mountain range and protected biodiversity park.'},
+{img:'Monastery of Transfiguration Malaybalay, Bukidnon.jpg',name:'Monastery of Transfiguration',desc:'A pyramid-shaped church famous for "Monks Blend" coffee.'},
+{img:'Kaamulan Grounds.jpg',name:'Kaamulan Grounds',desc:'A cultural park celebrating the seven ethnic tribes Iligan’s Waterfalls'}
+],
+
+lanao:[
+{img:'Discover MNL✨ on Instagram_ “#DMTravelSeries  The second highest waterfall in the Philippines 💙  Location_ Maria Cristina Falls, Iligan City, Lanao del Norte 📷_…”.jpg',name:'Maria Cristina Falls',desc:'A majestic waterfall powering the citys hydroelectric plant.'},
+{img:'Tinago Falls Iligan, PI.jpg',name:'Tinago Falls',desc:'A "hidden" paradise tucked within a deep ravine'},
+{img:'Mimbalut Falls, Iligan City, Philippines.jpg',name:'Mimbalot Falls',desc:'A rugged, cascading fall perfect for natural baths.'}
+]
+
+};
+
+function showDest(place){
+const section=document.getElementById('destinations');
+const grid=document.getElementById('destGrid');
+const title=document.getElementById('title');
+
+section.style.display='block';
+section.scrollIntoView({behavior:'smooth'});
+grid.innerHTML='';
+title.innerText='Top 3 Destinations in '+place;
+
+data[place].forEach(d=>{
+grid.innerHTML+=`
+<div class="card">
+<img src="${d.img}">
+<div>
+<h4>${d.name}</h4>
+<p>${d.desc}</p>
+</div>
+</div>`;
+});
+}
+
+</script>
+</body>
+</html> 

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Luzon - T'aravel</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* SAME SIZE IMAGES */
+.municipality-item img{
+  width:230px;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+/* layout */
+.municipality-item{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  margin:25px 0;
+  cursor:pointer;
+}
+
+/* destination section */
+.destination-section{
+  padding:40px;
+  display:none;
+}
+
+.destination-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.card div{padding:15px}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo" onclick="goHome()">
+    <a href="index.html"></a>
+    <img src="TravelHub.png">
+    <span>Travel Hub</span>
+  </div>
+
+  <ul>
+    <li onclick="goHome()">Home</li>
+    <li onclick="scrollToStates()">Destinations</li>
+    <li onclick="scrollToOffers()">Offers</li>
+    <li onclick="scrollToAbout()">About</li>
+  </ul>
+</nav>
+
+<!-- Floating Apps (Keep Yours) -->
+<div class="features">
+  <div class="feature-box" onclick="openApp('booking')">
+    <img src="https://img.icons8.com/color/96/booking.png"><span>Booking</span>
+  </div>
+  <div class="feature-box" onclick="openApp('maps')">
+    <img src="https://img.icons8.com/color/96/google-maps.png"><span>Maps</span>
+  </div>
+  <div class="feature-box" onclick="openApp('translate')">
+    <img src="https://img.icons8.com/color/96/google-translate.png"><span>Translate</span>
+  </div>
+  <div class="feature-box" onclick="openApp('grab')">
+    <img src="https://img.icons8.com/color/96/car.png"><span>Grab</span>
+  </div>
+  <div class="feature-box" onclick="openApp('klook')">
+    <img src="https://img.icons8.com/color/96/ticket.png"><span>Klook</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="state-hero" style="background-image:url('https://pia.gov.ph/wp-content/uploads/2024/01/DOT-eyes-Central-Luzon-as-compelling-distinctive-tourism-destination-1.jpg');">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Luzon</h1>
+    <p>Mountains, heritage cities, cool climate, and adventure destinations.</p>
+  </div>
+</section>
+
+<!-- MUNICIPALITIES -->
+<section class="municipality-section">
+  <h2>Municipalities</h2>
+
+  <div class="municipality-item" onclick="showDest('cavite')">
+    <img src="People’s Park in the Sky, in Tagaytay.jpg">
+    <div>
+      <h3>Cavite (Tagaytay)</h3>
+      <p>A cool mountain getaway known for scenic views of Taal Volcano.</p>
+    </div>
+  </div>
+
+  <div class="municipality-item" onclick="showDest('batangas')">
+    <img src="Taal Volcano, Philippines.jpg">
+    <div>
+      <h3>Batangas (Talisay)</h3>
+      <p>Home to the famous Taal Volcano and Taal Lake.</p>
+    </div>
+  </div>
+
+  <div class="municipality-item" onclick="showDest('benguet')">
+    <img src="https://static1.detourista.com/wp/wp-content/uploads/Unorganized/Bell-Church-001.jpg">
+    <div>
+      <h3>Benguet (Baguio)</h3>
+      <p>The Summer Capital of the Philippines.</p>
+    </div>
+  </div>
+
+  <div class="municipality-item" onclick="showDest('launion')">
+    <img src="La Union Travel Blog 2018 (3 days 2 nights).jpg">
+    <div>
+      <h3>La Union (San Juan)</h3>
+      <p>A surfing hotspot.</p>
+    </div>
+  </div>
+
+  <div class="municipality-item" onclick="showDest('ilocos')">
+    <img src="11 Must-Visit Spots in VIGAN & Ilocos Sur for your 2023 Bucketlist.jpg">
+    <div>
+      <h3>Ilocos Sur (Vigan City)</h3>
+      <p>A historic city with Spanish era streets.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations" class="destination-section">
+  <h2 id="title"></h2>
+  <div id="destGrid" class="destination-grid"></div>
+</section>
+
+<script>
+
+const data={
+
+cavite:[
+{img:'People’s Park in the Sky, in Tagaytay.jpg',name:'People’s Park in the Sky',desc:'Overlooking view of Taal Volcano.'},
+{img:'sky ranch tagaytay.jpg',name:'Sky Ranch Tagaytay',desc:'Theme park and ferris wheel.'},
+{img:'Taal Volcano.jpg',name:'Taal Volcano View',desc:'A scenic spot with stunning views of Taal Volcano and Taal Lake.'}
+],
+
+batangas:[
+{img:'Taal Volcano, Philippines.jpg',name:'Taal Volcano',desc:'Famous active volcano.'},
+{img:'Taal Lake, Tagaytay Philippines   Vey fantastic!.jpg',name:'Taal Lake',desc:'A peaceful lake surrounding Taal Volcano, known for its scenic and relaxing views.'},
+{img:'Taal Volcano, Batangas.jpg',name:'Volcano Island',desc:'The island inside Taal Lake where Taal Volcano stands.'}
+],
+
+benguet:[
+{img:'Burnham Park.jpg',name:'Burnham Park',desc:'Famous park in Baguio.'},
+{img:'Baguio.jpg',name:'Mines View Park',desc:'Souvenirs and views.'},
+{img:'(not so) Secret Garden at Camp John Hay, Baguio City.jpg',name:'Camp John Hay',desc:'Relaxing forest.'}
+],
+
+launion:[
+{img:'Urbiztondo Beach, La Union.jpg',name:'San Juan Beach',desc:'Top surfing destination.'},
+{img:'La Union.jpg',name:'Surfing Area',desc:'Waterfall adventure.'},
+{img:'La Union Travel Blog 2018 (3 days 2 nights).jpg ',name:'Ma-cho Temple',desc:'Historic watch tower.'}
+],
+
+ilocos:[
+{img:'Calle Crisologo, Vigan City, Ilocos Norte.jpg',name:'Calle Crisologo',desc:'Heritage street.'},
+{img:'Philippines Photos -- National Geographic.jpg',name:'Vigan Heritage Village',desc:'Historic tower.'},
+{img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhK79zWgU8zNALGZgwP1YukUqmgs-OVorKEM0u7ejGurD-9AmA9znhihqDz1lGr9ISVbJVf8yPP4zqAXY4Nws-WKGIWBYLvAeXmhc4kap-RdjpYnwrnADlKHLNCx9j0BYBs-3r5vdS9ng8/s1600-rw/1484146_778858695464123_715916583_n.jpg',name:'Plaza Salcedo',desc:'Spanish church.'}
+]
+
+};
+
+function showDest(place){
+
+const section=document.getElementById('destinations');
+const grid=document.getElementById('destGrid');
+const title=document.getElementById('title');
+
+section.style.display='block';
+section.scrollIntoView({behavior:'smooth'});
+
+grid.innerHTML='';
+
+title.innerText='Top 3 Destinations in '+place.charAt(0).toUpperCase()+place.slice(1);
+
+
+data[place].forEach(d=>{
+
+let card=`
+<div class="card">
+<img src="${d.img}">
+<div>
+<h4>${d.name}</h4>
+<p>${d.desc}</p>
+</div>
+</div>`;
+
+grid.innerHTML+=card;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

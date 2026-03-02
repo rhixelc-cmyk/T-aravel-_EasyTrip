@@ -1,0 +1,122 @@
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T'aravel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo" onclick="goHome()">
+    <a href="index.html"></a>
+    <img src="TravelHub.png">
+    <span>T'aravel</span>
+  </div>
+
+  <ul>
+    <li onclick="goHome()">Home</li>
+    <li onclick="scrollToStates()">Destinations</li>
+    <li onclick="scrollToOffers()">Offers</li>
+    <li onclick="scrollToAbout()">About</li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slider">
+    <img class="slide active" src="https://media.audleytravel.com/-/media/images/home/southeast-asia/the-philippines/places/ss_1384011518_taal_volcano_3000x1000.jpg">
+    <img class="slide" src="https://media.audleytravel.com/-/media/images/home/southeast-asia/the-philippines/activities/istock_12852211_bohol_3000x1000.webp">
+    <img class="slide" src="https://media.audleytravel.com/-/media/images/home/southeast-asia/the-philippines/places/gi_496713250_cebu_taoist_temple_3000x1000.webp">
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>Explore The Philippines</h1>
+    <p>Your smart travel companion</p>
+    <button onclick="scrollToStates()">See Destinations</button>
+  </div>
+</section>
+
+<!-- STATES -->
+<section id="states" class="states-section">
+  <h2>Choose a Region</h2>
+
+<!-- MUNICIPALITIES -->
+<section id="municipalities" class="section hidden">
+  <h2 id="municipalityTitle"></h2>
+  <div id="municipalityList" class="grid"></div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations" class="section hidden">
+  <h2 id="destinationTitle"></h2>
+  <div id="destinationList" class="grid"></div>
+</section>
+
+  <div class="state-grid">
+
+    <a href="luzon.html" class="state-card">
+      <img src="https://summerxparadise.wordpress.com/wp-content/uploads/2012/08/mount-mayon-volcano-and-ruins-of-cagsaua-church-in-albay-bicol-philippines.jpg">
+      <div class="state-overlay">
+        <h3>Luzon</h3>
+      </div>
+    </a>
+
+    <a href="visayas.html" class="state-card">
+      <img src="https://static.wixstatic.com/media/nsplsh_7c7eb41eef484330add950f5438756f3~mv2.jpg/v1/fill/w_980,h_735,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/nsplsh_7c7eb41eef484330add950f5438756f3~mv2.jpg">
+      <div class="state-overlay">
+        <h3>Visayas</h3>
+      </div>
+    </a>
+
+    <a href="mindanao.html" class="state-card">
+      <img src="https://wayph.com/wp-content/uploads/2022/03/camiguin.jpg">
+      <div class="state-overlay">
+        <h3>Mindanao</h3>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FLOATING APPS -->
+<div class="features">
+  <div class="feature-box" onclick="openApp('booking')">
+    <img src="https://img.icons8.com/color/96/booking.png"><span>Booking</span>
+  </div>
+  <div class="feature-box" onclick="openApp('maps')">
+    <img src="https://img.icons8.com/color/96/google-maps.png"><span>Maps</span>
+  </div>
+  <div class="feature-box" onclick="openApp('translate')">
+    <img src="https://img.icons8.com/color/96/google-translate.png"><span>Translate</span>
+  </div>
+  <div class="feature-box" onclick="openApp('grab')">
+    <img src="https://img.icons8.com/color/96/car.png"><span>Grab</span>
+  </div>
+  <div class="feature-box" onclick="openApp('klook')">
+    <img src="https://img.icons8.com/color/96/ticket.png"><span>Klook</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <h2>About T'aravel</h2>
+  <p>
+  Travel Hub was created as a research-based project with the purpose of making travel easier and more convenient. 
+  This platform combines destinations, navigation tools, booking access, maps, translation, and transportation services 
+  into one website. Instead of searching across multiple platforms, travelers can find everything they need in one place — 
+  helping save time, reduce stress, and improve travel planning efficiency.
+  </p>
+</section>
+
+
+<script src="script.js"></script>
+</body>
+</html>

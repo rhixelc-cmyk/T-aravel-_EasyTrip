@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Visayas - T'aravel</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+/* municipality */
+.municipality-section{padding:40px}
+.municipality-item{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  margin:25px 0;
+  cursor:pointer;
+}
+.municipality-item img{
+  width:230px;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+/* destination */
+.destination-section{padding:40px;display:none}
+.destination-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+.card div{padding:15px}
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+<nav class="nav">
+  <div class="logo" onclick="goHome()">
+    <a href="index.html"></a>
+    <img src="TravelHub.png">
+    <span>T'aravel</span>
+  </div>
+
+  <ul>
+    <li onclick="goHome()">Home</li>
+    <li onclick="scrollToStates()">Destinations</li>
+    <li onclick="scrollToOffers()">Offers</li>
+    <li onclick="scrollToAbout()">About</li>
+  </ul>
+</nav>
+
+<!-- Floating Apps (Keep Yours) -->
+<div class="features">
+  <div class="feature-box" onclick="openApp('booking')">
+    <img src="https://img.icons8.com/color/96/booking.png"><span>Booking</span>
+  </div>
+  <div class="feature-box" onclick="openApp('maps')">
+    <img src="https://img.icons8.com/color/96/google-maps.png"><span>Maps</span>
+  </div>
+  <div class="feature-box" onclick="openApp('translate')">
+    <img src="https://img.icons8.com/color/96/google-translate.png"><span>Translate</span>
+  </div>
+  <div class="feature-box" onclick="openApp('grab')">
+    <img src="https://img.icons8.com/color/96/car.png"><span>Grab</span>
+  </div>
+  <div class="feature-box" onclick="openApp('klook')">
+    <img src="https://img.icons8.com/color/96/ticket.png"><span>Klook</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="state-hero" style="background-image:url('https://siquijorislandrealty.ph/wp-content/uploads/2020/06/white-sand-beaches-in-Visayas-1.jpg');">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Visayas</h1>
+    <p>Tropical islands, white beaches, and vibrant culture.</p>
+  </div>
+</section>
+
+<!-- MUNICIPALITIES -->
+<section class="municipality-section">
+<h2>Municipalities</h2>
+
+<div class="municipality-item" onclick="showDest('cebu')">
+<img src="Matutinao River, Cebu Philippines.jpg">
+<div>
+<h3>Cebu City</h3>
+<p>Historic sites and island adventures.</p>
+</div>
+</div>
+
+<div class="municipality-item" onclick="showDest('aklan')">
+<img src="Boracay, távol a trópusi tömegektől _ Világjáró.jpg">
+<div>
+<h3>Aklan (Malay)</h3>
+<p>Home of Boracay Island.</p>
+</div>
+</div>
+
+<div class="municipality-item" onclick="showDest('bohol')">
+<img src="Bohol Chocolate hills, The Philippines.jpg">
+<div>
+<h3>Bohol (Carmen)</h3>
+<p>Famous for Chocolate Hills.</p>
+</div>
+</div>
+
+<div class="municipality-item" onclick="showDest('panglao')">
+<img src="Dumaluan beach - Panglao.jpg">
+<div>
+<h3>Bohol (Panglao)</h3>
+<p>White sand beaches and diving.</p>
+</div>
+</div>
+
+<div class="municipality-item" onclick="showDest('bandian')">
+<img src="Dumaluan beach - Panglao.jpg">
+<div>
+<h3>Cebu (Badian)</h3>
+<p>known for Kawasan Falls and adventure tourism.</p>
+</div>
+</div>
+
+</section>
+
+<section id="destinations" class="destination-section">
+<h2 id="title"></h2>
+<div id="destGrid" class="destination-grid"></div>
+</section>
+
+<script>
+
+const data={
+
+cebu:[
+{img:'sightseeing in cebu city Discover the Best Sightseeing Spots in Cebu City - Historical Landmarks, Natural Wonders & More!.jpg',name:'Basilica del Santo Niño',desc:'The countrys oldest Roman Catholic church.'},
+{img:'The Iconic Magellan Cross in Cebu City.jpg',name:'Magellan’s Cross',desc:'Historic wooden cross marking Philippine Catholicism.'},
+{img:'Fort San Pedro.jpg',name:'Fort San Pedro',desc:'A military defense structure from the Spanish era.'}
+],
+
+aklan:[
+{img:'White Beach, Boracay, Philippines.jpg',name:'Boracay White Beach',desc:'Famous white sand beach.'},
+{img:'022ede70-ae60-4006-9375-b99b5607b975.jpg',name:'Puka Beach',desc:'A serene, shell-filled coast away from the crowds.'},
+{img:'Boracay, távol a trópusi tömegektől _ Világjáró',name:'Willys Rock',desc:'Iconic volcanic rock formation with a grotto.'}
+],
+
+bohol:[
+{img:'Bohol Chocolate hills, The Philippines.jpg',name:'Chocolate Hills',desc:'Iconic cone-shaped hills.'},
+{img:'f3ea82c2-14ab-4159-844b-75397744cdd4.jpg',name:'Chocolate Hilss View Deck',desc:'The primary spot for a panoramic landscape view.'},
+{img:'https://www.rappler.com/tachyon/2024/03/SagbayanPeakBohol_johnsitchon_March152024.jpg',name:'Sagbayan Peak',desc:'A mountain resort overlooking the hills and the sea.'}
+],
+
+panglao:[
+{img:'Dumaluan beach - Panglao.jpg',name:'Dumaluan Beach',desc:'A wider, quieter stretch of white sand and clear water.'},
+{img:'https://gttp.imgix.net/222340/x/0/alona-beach.jpg',name:'Alona Beach',desc:'Tropical paradise known for diving and vibrant nightlife.'},
+{img:'Balicasag Island_ A Snorkeling & Diving Paradise in Bohol.jpg',name:'Balicasag Island',desc:'A premier marine sanctuary for snorkeling and turtles.'}
+],
+
+bandian:[
+{img:'Canyoneering at Kawasan Falls 2025_ The Best of Cebu.jpg',name:'Kawasan Falls',desc:'Turquoise waterfall in Badian.'},
+{img:'Canyoneering at Kawasan Falls 2025_ The Best of Cebu.jpg',name:'Canyoneering',desc:'An adrenaline-pumping trek through river canyons and cliffs.'},
+{img:'Matutinao River, Cebu Philippines.jpg',name:'Matutinao River',desc:'The crystal-clear source feeding the famous falls.'}
+]
+
+};
+
+function showDest(place){
+const section=document.getElementById('destinations');
+const grid=document.getElementById('destGrid');
+const title=document.getElementById('title');
+
+section.style.display='block';
+section.scrollIntoView({behavior:'smooth'});
+grid.innerHTML='';
+title.innerText='Top 3 Destinations in '+place;
+
+data[place].forEach(d=>{
+grid.innerHTML+=`
+<div class="card">
+<img src="${d.img}">
+<div>
+<h4>${d.name}</h4>
+<p>${d.desc}</p>
+</div>
+</div>`;
+});
+}
+
+</script>
+</body>
+</html>
